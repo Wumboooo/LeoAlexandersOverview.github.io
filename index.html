@@ -54,7 +54,7 @@
 						<div class="content">
 							<h2>Skills</h2>
 							<p><strong>Backend:</strong> PHP (native MVC, Laravel), Node.js / Express, Sequelize, REST / JSON APIs, role-based permissions &amp; approval workflows, payment-gateway integration (signed webhooks, idempotent settlement) &mdash; <em>Customer Care ERP, Kasir Pintar</em><br>
-							<strong>Database:</strong> PostgreSQL, MySQL, query &amp; index tuning, caching, idempotent SQL migrations, row-locked transactional checkout &mdash; <em>Customer Care ERP, Kasir Pintar</em><br>
+							<strong>Database:</strong> PostgreSQL, MySQL, query &amp; index tuning, caching, idempotent SQL migrations with rollback, preflight and reconcile scripts, row-locked transactional checkout &mdash; <em>Customer Care ERP, Kasir Pintar</em><br>
 							<strong>Mobile:</strong> Flutter / Dart, Kotlin (Android), Retrofit, Room, Firebase (Auth, Firestore, FCM push), Google Sign-In, Android flavors, OTA updates with Shorebird &mdash; <em>Milenorxel Mobile, Word Warden, Simulingo</em><br>
 							<strong>Frontend:</strong> JavaScript, React 19 + Vite, HTML, CSS, responsive &amp; dashboard UIs &mdash; <em>Kasir Pintar, Customer Care dashboards</em><br>
 							<strong>Quality &amp; Delivery:</strong> Git, PHPStan, ESLint, test-first changes, contract-tested APIs, dev / staging / prod environments, release debugging<br>
@@ -72,7 +72,7 @@
 								<h2>Featured Work</h2>
 								<p>Enterprise systems I help build at work. The apps are internal, so the screenshots below are censored &mdash; customer names, locations, amounts and staff details are blurred.</p>
 								<div class="stats reveal">
-									<div class="stat"><b data-count="1830" data-suffix="+">0</b><span>Customer Care commits</span></div>
+									<div class="stat"><b data-count="2400" data-suffix="+">0</b><span>Customer Care commits</span></div>
 									<div class="stat"><b data-count="1889">0</b><span>Module files</span></div>
 									<div class="stat"><b data-count="3">0</b><span>Platforms</span></div>
 								</div>
@@ -83,9 +83,9 @@
 									<article class="card reveal" data-tags="web backend">
 										<img src="assets/projects/customer-care-grid.png" alt="Customer Care dashboard mockup" loading="lazy" decoding="async" />
 										<div class="body"><h3>Customer Care Platform</h3><span class="role">Co-built with wesa &middot; ERP module</span>
-											<p>A native PHP MVC module of an internal ERP: ticketing and SLA dashboards, technician dispatch (SPD), reimbursement and wallet, sparepart requests, customer satisfaction and KPI &mdash; plus the JSON APIs that power the mobile app.</p>
+											<p>A native PHP MVC module of an internal ERP: ticketing and SLA dashboards, technician dispatch (SPD), reimbursement and wallet, sparepart requests and technician-to-technician part transfers, warehouse delivery and return flows, customer satisfaction and KPI &mdash; plus the JSON APIs that power the mobile app.</p>
 											<ul class="chips"><li>PHP</li><li>PostgreSQL</li><li>REST API</li><li>JavaScript</li><li>PHPStan / ESLint</li></ul>
-											<details><summary>Highlights</summary><ul><li>~1,800 commits, 400+ models, 125+ services</li><li>Role-based permissions and approval workflows</li><li>Contract-tested APIs shared with mobile</li></ul></details>
+											<details><summary>Highlights</summary><ul><li>2,400+ commits, 400+ models, 125+ services</li><li>Part-transfer chain: lender confirmation, append-only event log, multi-hop forwarding and reconciliation across technicians, warehouse and cross-zone shipments</li><li>Role-based permissions and approval workflows</li><li>Contract-tested APIs shared with mobile</li></ul></details>
 										</div>
 									</article>
 									<article class="card reveal" data-tags="mobile">
@@ -161,8 +161,10 @@
 										<p><strong>Problem:</strong> request tables tied a technician to a record by matching a name and a text marker, which was fragile.<br><strong>Fix:</strong> added a real technician-ID column to the four request tables, with an idempotent migration and code that still works before the migration runs.<br><strong>Result:</strong> ownership is a plain ID lookup instead of a text match.</p></div></article>
 									<article class="card reveal"><div class="body"><h3>One camera standard for six screens</h3><span class="role">Mobile &middot; Flutter</span>
 										<p><strong>Problem:</strong> six near-duplicate capture screens, and the preview did not match the saved photo.<br><strong>Fix:</strong> defined one standard &mdash; a crash guard plus an uncropped, native-aspect preview so what you see is what is saved.<br><strong>Result:</strong> consistent behaviour and fewer camera crashes in the field.</p></div></article>
+									<article class="card reveal"><div class="body"><h3>Tracking a spare part across many hands</h3><span class="role">Workflow &middot; PHP / PostgreSQL</span>
+											<p><strong>Problem:</strong> a technician could lend a part to a colleague who passed it on again, and the system lost track of who held what, who still owed what, and which warehouse it belonged to.<br><strong>Fix:</strong> a chain model where every hand-over needs the lender&rsquo;s confirmation and is written to an append-only event log, with multi-hop lineage, borrower status, reconciliation and cross-zone shipments, built in stages and covered by end-to-end tests.<br><strong>Result:</strong> every part has a traceable path, and loans close correctly even when the units were already fitted along the way.</p></div></article>
 									<article class="card reveal"><div class="body"><h3>Shipping DB changes without touching live data</h3><span class="role">Process &middot; SQL migrations</span>
-										<p><strong>Problem:</strong> schema changes on a live ERP are easy to get wrong and hard to undo.<br><strong>Fix:</strong> every change is a dated, idempotent SQL file handed over for review, never run directly on production, and the code degrades gracefully until it is applied.<br><strong>Result:</strong> safe to re-run, easy to review, no surprises on release day.</p></div></article>
+										<p><strong>Problem:</strong> schema changes on a live ERP are easy to get wrong and hard to undo.<br><strong>Fix:</strong> every change is a dated, idempotent SQL file (with a rollback, a preflight check and a reconcile step where needed) handed over for review, never run directly on production, and the code degrades gracefully until it is applied.<br><strong>Result:</strong> safe to re-run, easy to review, no surprises on release day.</p></div></article>
 									<article class="card reveal"><div class="body"><h3>Catching breakage before release</h3><span class="role">Quality &middot; PHPStan / ESLint / tests</span>
 										<p><strong>Problem:</strong> a large PHP and JS codebase with several people committing to it.<br><strong>Fix:</strong> static analysis and linting, a single test runner, a browser check before merging, and test-first changes for anything that could crash or touch auth, payments or the database.<br><strong>Result:</strong> risky changes are verified before they reach staging.</p></div></article>
 									<article class="card reveal"><div class="body"><h3>&ldquo;Problem with the app file&rdquo; on update</h3><span class="role">Debugging &middot; Android / deployment</span>
@@ -203,7 +205,7 @@
 									<li class="reveal"><b>Bangkit</b> Built a Kotlin capstone app in a team (cohort C241)</li>
 									<li class="reveal"><b>UIN</b> Thesis project &mdash; Test Simulation app</li>
 									<li class="reveal"><b>Side</b> POS projects in Laravel and Node.js &mdash; the Node.js one grew into Kasir Pintar, with QRIS payments and an AI assistant</li>
-									<li class="reveal"><b>2026</b> Building the Customer Care ERP module (PHP / PostgreSQL) and the Milenorxel mobile app</li>
+									<li class="reveal"><b>2026</b> Building the Customer Care ERP module (PHP / PostgreSQL) &mdash; including the part-transfer and warehouse delivery/return flows &mdash; and the Milenorxel mobile app</li>
 								</ul>
 							</div>
 						</section>
