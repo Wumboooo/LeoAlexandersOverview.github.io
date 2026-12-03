@@ -63,17 +63,15 @@ body:after{display:none}
 
 /* ---------- animated background cast (galaxy-bg.js) ---------- */
 #gbg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.gb{position:absolute;left:0;line-height:1;opacity:.7;will-change:transform;animation:gb-r linear infinite}
+.gb{position:absolute;left:0;line-height:0;opacity:.88;will-change:transform;animation:gb-r linear infinite}
 .gb.l{animation-name:gb-l}
 .gb>span{display:block;animation:gb-bob ease-in-out infinite alternate}
-.gb.r>span{scale:-1 1} /* emoji face left; flip when travelling right */
-.gb.bird>span{animation:gb-bob 1.6s ease-in-out infinite alternate,gb-flap .35s ease-in-out infinite alternate}
+.gb.flip svg.spr{transform:scaleX(-1)}
 @keyframes gb-r{from{transform:translateX(-14vw)}to{transform:translateX(114vw)}}
 @keyframes gb-l{from{transform:translateX(114vw)}to{transform:translateX(-14vw)}}
 @keyframes gb-bob{from{translate:0 -12px}to{translate:0 12px}}
-@keyframes gb-flap{to{transform:scaleY(.65)}}
 /* slow drifters (astronaut, alien) */
-.gb-drift{position:absolute;line-height:1;opacity:.75;animation:gb-drift ease-in-out infinite alternate}
+.gb-drift{position:absolute;line-height:0;opacity:.9;animation:gb-drift ease-in-out infinite alternate}
 @keyframes gb-drift{from{transform:translate(0,0) rotate(-14deg)}50%{transform:translate(4vw,-6vh) rotate(10deg)}to{transform:translate(-3vw,5vh) rotate(-8deg)}}
 /* shooting stars */
 .gb-star{position:absolute;width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0;filter:drop-shadow(0 0 4px #7dd3fc)}

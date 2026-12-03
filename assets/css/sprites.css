@@ -1,0 +1,46 @@
+/* Animation for the SVG characters in sprites.js */
+svg.spr{display:block;width:100%;height:auto;overflow:visible}
+/* only animated parts use fill-box; a blanket rule would shift attribute rotate() transforms */
+.s-wing,.s-wave,.s-antl,.s-antr,.s-flame,.s-tail,.s-beam,.leg,.eye-open{transform-box:fill-box}
+
+/* bird: wing flaps, tail-first body stays */
+.s-wing{transform-origin:5% 90%;animation:s-flap .32s ease-in-out infinite alternate}
+@keyframes s-flap{from{transform:rotate(-34deg)}to{transform:rotate(30deg)}}
+
+/* ufo */
+.s-light{animation:s-blink 1s steps(2) infinite}
+.s-light.l2{animation-delay:.33s}.s-light.l3{animation-delay:.66s}
+.s-blink{animation:s-blink 1.4s ease-in-out infinite}.s-blink.l2{animation-delay:.7s}
+.s-beam{transform-origin:50% 0;animation:s-beam 2.4s ease-in-out infinite alternate}
+@keyframes s-blink{50%{opacity:.25}}
+@keyframes s-beam{from{opacity:.25;transform:scaleX(.8)}to{opacity:1;transform:scaleX(1.05)}}
+
+/* waving arms (alien + astronaut) */
+.s-wave{transform-origin:50% 8%;animation:s-wave .7s ease-in-out infinite alternate}
+@keyframes s-wave{from{transform:rotate(-25deg)}to{transform:rotate(35deg)}}
+.s-antl{transform-origin:100% 100%;animation:s-ant 1.8s ease-in-out infinite alternate}
+.s-antr{transform-origin:0% 100%;animation:s-ant 1.8s ease-in-out infinite alternate-reverse}
+@keyframes s-ant{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+
+/* rocket flame */
+.s-flame{transform-origin:100% 50%;animation:s-flame .12s linear infinite alternate}
+@keyframes s-flame{from{transform:scaleX(.7) scaleY(.9)}to{transform:scaleX(1.15) scaleY(1.1)}}
+
+/* satellite panels shimmer */
+.s-panel{animation:s-shimmer 3s ease-in-out infinite alternate}
+@keyframes s-shimmer{to{filter:brightness(1.5)}}
+
+/* cat */
+.s-tail{transform-origin:0% 100%;animation:s-tail 1.1s ease-in-out infinite alternate}
+@keyframes s-tail{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.leg{transform-origin:50% 0}
+#cat.walk .leg.a{animation:s-leg .28s ease-in-out infinite alternate}
+#cat.walk .leg.b{animation:s-leg .28s ease-in-out infinite alternate-reverse}
+@keyframes s-leg{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.eye-closed{display:none}
+.eye-open{transform-origin:50% 50%;animation:s-eye 4.5s infinite}
+@keyframes s-eye{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#cat.sleep .eye-open{display:none}#cat.sleep .eye-closed{display:inline}
+#cat.sleep svg.spr{transform:scaleY(.9);transform-origin:50% 100%}
+#cat.sleep .s-tail{animation-duration:3s}
+#cat.sit svg.spr .s-tail{animation-duration:.7s}
