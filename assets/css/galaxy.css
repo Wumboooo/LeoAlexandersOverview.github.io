@@ -1,0 +1,86 @@
+/* Galaxy theme: deep space blues + cyan instead of the purple/pink sunset.
+   Loaded after portfolio-extra.css, so it only overrides colors. */
+:root{--g-bg0:#02030a;--g-bg1:#050b26;--g-bg2:#071a3d;--g-bg3:#06303a;--g-acc:#22d3ee;--g-acc2:#0891b2;--g-text:#e2efff;--g-muted:#a5c8e8}
+
+html{background:#02030a}
+body,#sky{background:
+ radial-gradient(ellipse 60% 45% at 15% 12%,rgba(34,211,238,.20),transparent 70%),
+ radial-gradient(ellipse 55% 40% at 85% 38%,rgba(37,99,235,.28),transparent 70%),
+ radial-gradient(ellipse 60% 40% at 20% 70%,rgba(20,184,166,.16),transparent 70%),
+ radial-gradient(ellipse 55% 35% at 80% 92%,rgba(67,56,202,.22),transparent 70%),
+ linear-gradient(180deg,var(--g-bg0) 0%,var(--g-bg1) 30%,var(--g-bg2) 62%,var(--g-bg3) 100%)!important;
+ background-repeat:no-repeat!important}
+body{color:var(--g-text)!important}
+
+/* denser, twinkling stars */
+body:before{opacity:.6;background-image:radial-gradient(#fff 1px,transparent 1.4px),radial-gradient(#bfe9ff 1px,transparent 1.3px),radial-gradient(#fff .8px,transparent 1.1px);
+ background-size:70px 70px,110px 110px,47px 47px;background-position:0 0,35px 50px,12px 20px;animation:g-twinkle 6s ease-in-out infinite alternate}
+@keyframes g-twinkle{to{opacity:.3}}
+
+/* nebula blobs recolored */
+#sky .b1{background:#06b6d4}
+#sky .b2{background:#2563eb;opacity:.4}
+#sky .b3{background:#14b8a6;opacity:.3}
+#sky .b4{background:#4338ca;opacity:.38}
+#sky .moon-big{display:none}
+#sky:after{content:"";position:absolute;left:-20%;right:-20%;top:0;bottom:0;pointer-events:none;
+ background:linear-gradient(112deg,transparent 38%,rgba(150,200,255,.06) 46%,rgba(120,230,255,.10) 50%,rgba(150,200,255,.06) 54%,transparent 62%);filter:blur(18px)}
+
+/* the yellow moon becomes a planet (element injected by galaxy-bg.js) */
+body:after{display:none}
+
+/* text */
+#wrapper{color:var(--g-text)}
+#wrapper p,#wrapper li,#wrapper em,#wrapper summary,#wrapper .major,#wrapper label,#wrapper span,#wrapper .banner,#wrapper .spotlight,#wrapper .wrapper,#wrapper footer,#featured,#cases,#journey,#contact,#journey+section{color:var(--g-text)!important}
+#wrapper .stat span,#wrapper .card .role,#wrapper .note{color:var(--g-muted)!important}
+#wrapper h2{text-shadow:2px 2px 0 var(--g-acc2),4px 4px 0 rgba(0,0,0,.35)}
+#wrapper .timeline b{color:#67e8f9!important}
+#wrapper .timeline{border-left-color:var(--g-acc)}
+#wrapper .timeline li:before{background:var(--g-acc)}
+
+/* accents: pink -> cyan */
+#progress{background:var(--g-acc)}
+#wrapper .button:hover{background:var(--g-acc2)!important;border-color:var(--g-acc2)!important}
+#wrapper .filters button.on,#wrapper #featured .filters button.on{background:var(--g-acc2)!important;border-color:var(--g-acc2)!important}
+#wrapper .chips li{background:rgba(34,211,238,.18);color:#c8f6ff!important}
+#wrapper .card,#cases .card,#featured .card{background:rgba(4,10,34,.62)!important;border-color:rgba(125,211,252,.25);box-shadow:6px 6px 0 rgba(34,211,238,.4)}
+#wrapper .card img{border-bottom-color:var(--g-acc)}
+#wrapper .gallery article,#wrapper .gallery .caption{background:rgba(4,10,34,.65)!important}
+#wrapper .gallery article>a.image{background:#050b26}
+#wrapper .spotlight .image img{box-shadow:8px 8px 0 var(--g-acc)}
+#wrapper .banner .image:before,#wrapper .spotlight .image:before,#wrapper .gallery article>a.image:before{background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(37,99,235,.22) 60%,rgba(2,3,10,.35))}
+#wrapper .banner .image:after,#wrapper .spotlight .image:after{box-shadow:6px 6px 0 var(--g-acc),inset 0 0 0 2px rgba(34,211,238,.5),0 0 30px rgba(34,211,238,.35)}
+#wrapper .gallery article>a.image:after{box-shadow:4px 4px 0 var(--g-acc)}
+#lb img{box-shadow:10px 10px 0 var(--g-acc)}
+#contact #contactForm input[type=submit]{background:var(--g-acc);color:#02030a!important}
+#contact #contactForm input[type=submit]:hover{background:#67e8f9}
+#thankYouPopup{box-shadow:6px 6px 0 var(--g-acc)!important}
+.gate .kasagi{fill:var(--g-acc2)}
+.gate .nuki,.gate .pillar{background:var(--g-acc2)}
+
+/* falling petals -> drifting stardust */
+#petals i{width:3px;height:3px;border-radius:50%;background:#cfefff;box-shadow:0 0 6px 2px rgba(125,211,252,.7);opacity:.8}
+
+/* ---------- animated background cast (galaxy-bg.js) ---------- */
+#gbg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.gb{position:absolute;left:0;line-height:1;opacity:.7;will-change:transform;animation:gb-r linear infinite}
+.gb.l{animation-name:gb-l}
+.gb>span{display:block;animation:gb-bob ease-in-out infinite alternate}
+.gb.r>span{scale:-1 1} /* emoji face left; flip when travelling right */
+.gb.bird>span{animation:gb-bob 1.6s ease-in-out infinite alternate,gb-flap .35s ease-in-out infinite alternate}
+@keyframes gb-r{from{transform:translateX(-14vw)}to{transform:translateX(114vw)}}
+@keyframes gb-l{from{transform:translateX(114vw)}to{transform:translateX(-14vw)}}
+@keyframes gb-bob{from{translate:0 -12px}to{translate:0 12px}}
+@keyframes gb-flap{to{transform:scaleY(.65)}}
+/* slow drifters (astronaut, alien) */
+.gb-drift{position:absolute;line-height:1;opacity:.75;animation:gb-drift ease-in-out infinite alternate}
+@keyframes gb-drift{from{transform:translate(0,0) rotate(-14deg)}50%{transform:translate(4vw,-6vh) rotate(10deg)}to{transform:translate(-3vw,5vh) rotate(-8deg)}}
+/* shooting stars */
+.gb-star{position:absolute;width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0;filter:drop-shadow(0 0 4px #7dd3fc)}
+/* planet */
+.gb-planet{position:absolute;right:5vw;top:7vh;width:6.5rem;height:6.5rem;border-radius:50%;
+ background:radial-gradient(circle at 32% 30%,#9be7ff,#2e8bd8 45%,#0b2f6b 80%);box-shadow:0 0 50px 8px rgba(56,189,248,.28),inset -10px -8px 22px rgba(0,0,20,.6);animation:bob 8s ease-in-out infinite alternate}
+.gb-planet:before{content:"";position:absolute;left:-42%;right:-42%;top:38%;height:26%;border:4px solid rgba(253,224,160,.55);border-radius:50%;transform:rotate(-16deg)}
+.gb-planet2{position:absolute;left:3vw;top:62vh;width:2.6rem;height:2.6rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fcd9a8,#c2703a 60%,#4a2410);box-shadow:0 0 22px rgba(251,191,100,.25);animation:bob 11s ease-in-out infinite alternate}
+@media(max-width:736px){.gb-planet{width:4rem;height:4rem}.gb-planet2,.gb-drift.d2{display:none}}
+@media(prefers-reduced-motion:reduce){.gb,.gb>span,.gb-drift,.gb-planet,.gb-planet2,body:before{animation:none}.gb-star{display:none}}
