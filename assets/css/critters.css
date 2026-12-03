@@ -1,0 +1,43 @@
+/* Critters + easter eggs (see assets/js/critters.js) */
+#critters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9000}
+.cr-emoji{position:absolute;line-height:1;user-select:none;-webkit-user-select:none;will-change:transform}
+
+/* cat */
+#cat{position:absolute;bottom:0;left:0;font-size:2.2rem;pointer-events:auto;cursor:pointer;will-change:transform}
+#cat .face{display:block;transition:transform .15s}
+#cat.walk .face{animation:cr-bob .28s infinite alternate ease-in-out}
+#cat.sit .face{transform:scaleY(.92)}
+#cat.jump .face{animation:cr-jump .5s ease-out}
+#cat .zzz{position:absolute;left:60%;top:-.4rem;font-size:.9rem;font-weight:700;opacity:0;color:#7dd3fc;pointer-events:none}
+#cat.sleep .zzz{animation:cr-zzz 2.2s infinite}
+#cat .say{position:absolute;bottom:115%;left:50%;transform:translateX(-50%) scale(.8);white-space:nowrap;padding:.3rem .7rem;font-size:.8rem;border-radius:.8rem;background:#fff;color:#0b1220;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+#cat .say.on{opacity:1;transform:translateX(-50%) scale(1)}
+@keyframes cr-bob{to{transform:translateY(-4px) rotate(-3deg)}}
+@keyframes cr-jump{0%{transform:translateY(0)}40%{transform:translateY(-3.2rem) rotate(-12deg)}100%{transform:translateY(0)}}
+@keyframes cr-zzz{0%{opacity:0;transform:translate(0,0) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translate(.8rem,-1.6rem) scale(1.2)}}
+
+/* butterfly following the cursor */
+#bfly{font-size:1.4rem;opacity:0;transition:opacity .4s}
+#bfly.on{opacity:1}
+#bfly span{display:block;animation:cr-flap .18s infinite alternate}
+@keyframes cr-flap{to{transform:scaleX(.45)}}
+
+/* fly-by (ufo, rocket, bird…) */
+.cr-fly{pointer-events:auto;cursor:pointer;font-size:2rem;transition:filter .2s}
+.cr-fly:hover{filter:drop-shadow(0 0 8px #7dd3fc)}
+
+/* toast */
+#cr-toast{position:fixed;left:50%;bottom:4.5rem;transform:translate(-50%,1rem);padding:.6rem 1.1rem;border-radius:2rem;background:#0b1220;color:#e2e8f0;border:1px solid #38bdf8;font-size:.9rem;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:99998;max-width:90vw;text-align:center}
+#cr-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* spinning photo easter egg */
+.cr-spin{animation:cr-spin 1s ease-in-out}
+@keyframes cr-spin{to{transform:rotate(720deg) scale(1.1)}}
+
+/* party mode: rainbow progress bar + hue-shifting sky */
+body.party #progress{background:linear-gradient(90deg,#f43f5e,#f59e0b,#22c55e,#38bdf8,#a78bfa,#f43f5e);background-size:200% 100%;animation:cr-rainbow 1s linear infinite}
+body.party #sky{animation:cr-hue 3s linear infinite}
+@keyframes cr-rainbow{to{background-position:200% 0}}
+@keyframes cr-hue{to{filter:hue-rotate(360deg)}}
+
+@media(prefers-reduced-motion:reduce){#critters,#cr-toast{display:none}}
