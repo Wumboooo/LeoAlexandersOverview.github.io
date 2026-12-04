@@ -82,3 +82,27 @@ body:after{display:none}
 .gb-planet2{position:absolute;left:3vw;top:62vh;width:2.6rem;height:2.6rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fcd9a8,#c2703a 60%,#4a2410);box-shadow:0 0 22px rgba(251,191,100,.25);animation:bob 11s ease-in-out infinite alternate}
 @media(max-width:736px){.gb-planet{width:4rem;height:4rem}.gb-planet2,.gb-drift.d2{display:none}}
 @media(prefers-reduced-motion:reduce){.gb,.gb>span,.gb-drift,.gb-planet,.gb-planet2,body:before{animation:none}.gb-star{display:none}}
+
+/* ---------- contact: neon torii portal + glass form ----------
+   Techniques: @property-animated conic border, layered neon glow, glassmorphism */
+@property --g-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes g-spin{to{--g-ang:360deg}}
+@keyframes g-pulse{50%{filter:drop-shadow(0 0 6px var(--g-acc)) drop-shadow(0 0 22px rgba(34,211,238,.55))}}
+
+.gate .kasagi{fill:#031826;stroke:var(--g-acc);stroke-width:2.5;filter:drop-shadow(0 0 4px var(--g-acc)) drop-shadow(0 0 16px rgba(34,211,238,.45));animation:g-pulse 4s ease-in-out infinite}
+.gate .nuki,.gate .pillar{background:linear-gradient(180deg,#073b52,#031826);border:2px solid var(--g-acc);
+ box-shadow:0 0 6px var(--g-acc),0 0 22px rgba(34,211,238,.4),inset 0 0 10px rgba(34,211,238,.35)}
+.gate .pillar:after{background:#031826;border:2px solid var(--g-acc);box-shadow:0 0 10px rgba(34,211,238,.6)}
+
+#contact #contactForm{background:linear-gradient(rgba(4,12,36,.72),rgba(4,12,36,.72)) padding-box,
+ conic-gradient(from var(--g-ang),#22d3ee,#2563eb,#8b5cf6,#14b8a6,#22d3ee) border-box;
+ border:3px solid transparent;color:var(--g-text);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+ box-shadow:0 0 40px rgba(34,211,238,.25),inset 0 0 40px rgba(34,211,238,.06);animation:g-spin 8s linear infinite}
+#contact #contactForm label{color:#8fe9ff!important;text-shadow:0 0 8px rgba(34,211,238,.6)}
+#contact #contactForm input[type=text],#contact #contactForm input[type=email],#contact #contactForm textarea{
+ background:rgba(255,255,255,.06);border:1.5px solid rgba(125,211,252,.35);color:#e8f7ff;backdrop-filter:blur(4px)}
+#contact #contactForm input::placeholder,#contact #contactForm textarea::placeholder{color:rgba(165,200,232,.55)}
+#contact #contactForm input:focus,#contact #contactForm textarea:focus{border-color:var(--g-acc);box-shadow:0 0 0 3px rgba(34,211,238,.22),0 0 18px rgba(34,211,238,.45);background:rgba(34,211,238,.08)}
+#contact #contactForm input[type=submit]{background:linear-gradient(90deg,#22d3ee,#3b82f6);border:0;box-shadow:0 0 18px rgba(34,211,238,.55);color:#02030a!important}
+#contact #contactForm input[type=submit]:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(34,211,238,.9);background:linear-gradient(90deg,#67e8f9,#60a5fa)}
+@media(prefers-reduced-motion:reduce){#contact #contactForm,.gate .kasagi{animation:none}}
