@@ -5,23 +5,7 @@ window.SPR = (function () {
 		return '<svg class="spr ' + (cls || '') + '" viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg"' + (style ? ' style="' + style + '"' : '') + '>' + body + '</svg>';
 	}
 
-	function bird(b1, b2, b3) {
-		return svg('0 0 84 62',
-			'<path d="M64 30 L82 20 L80 38 Z" fill="var(--b2)"/>' +
-			'<ellipse cx="42" cy="34" rx="27" ry="19" fill="var(--b1)"/>' +
-			'<ellipse cx="37" cy="43" rx="17" ry="9" fill="var(--b3)"/>' +
-			'<circle cx="25" cy="27" r="14" fill="var(--b1)"/>' +
-			'<path d="M13 27 L1 32 L13 35 Z" fill="#fbbf24"/>' +
-			'<circle cx="22" cy="24" r="4.6" fill="#fff"/><circle cx="21" cy="24.5" r="2.4" fill="#0f172a"/><circle cx="20.2" cy="23.6" r=".9" fill="#fff"/>' +
-			'<path d="M18 16 Q22 11 27 15" stroke="var(--b2)" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-			'<g class="s-wing"><path d="M44 30 Q60 4 78 12 Q64 22 56 40 Z" fill="var(--b2)"/><path d="M50 30 Q62 14 74 14" stroke="var(--b3)" stroke-width="2" fill="none" opacity=".5"/></g>',
-			'bird', '--b1:' + b1 + ';--b2:' + b2 + ';--b3:' + b3);
-	}
-
 	var s = {
-		bird: bird('#38bdf8', '#0284c7', '#e0f2fe'),
-		eagle: bird('#a16207', '#78350f', '#fde68a'),
-		teal: bird('#2dd4bf', '#0f766e', '#ccfbf1'),
 
 		ufo: svg('0 0 120 90',
 			'<path class="s-beam" d="M42 56 L78 56 L104 90 L16 90 Z" fill="rgba(125,240,255,.28)"/>' +
@@ -75,30 +59,7 @@ window.SPR = (function () {
 			'<rect x="83" y="18" width="38" height="28" rx="2" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/><path d="M96 18V46M109 18V46M83 32H121" stroke="#93c5fd" stroke-width="1.4"/></g>' +
 			'<path d="M41 32H50M74 32H83" stroke="#94a3b8" stroke-width="3"/>' +
 			'<rect x="50" y="16" width="24" height="32" rx="4" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><rect x="50" y="28" width="24" height="6" fill="#b45309" opacity=".5"/>' +
-			'<path d="M55 16 Q62 2 69 16Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/><circle class="s-blink" cx="62" cy="40" r="2.4" fill="#f43f5e"/>', 'satellite'),
-
-		cat: svg('0 0 112 82',
-			'<g class="s-tail"><path d="M92 54 Q110 46 105 22" stroke="#f59e0b" stroke-width="10" fill="none" stroke-linecap="round"/></g>' +
-			'<rect class="leg b" x="72" y="58" width="11" height="20" rx="5.5" fill="#d97706"/><rect class="leg a" x="30" y="58" width="11" height="20" rx="5.5" fill="#d97706"/>' +
-			'<ellipse cx="64" cy="52" rx="35" ry="21" fill="#f59e0b"/>' +
-			'<path d="M56 34 Q58 42 54 48M68 33 Q70 41 66 47M80 36 Q82 43 78 49" stroke="#d97706" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-			'<ellipse cx="60" cy="63" rx="22" ry="8" fill="#fde68a"/>' +
-			'<rect class="leg a" x="82" y="58" width="11" height="20" rx="5.5" fill="#f59e0b"/><rect class="leg b" x="40" y="58" width="11" height="20" rx="5.5" fill="#f59e0b"/>' +
-			'<path d="M9 26 L9 6 L24 18 Z" fill="#f59e0b"/><path d="M12 22 L12 11 L20 18 Z" fill="#fda4af"/>' +
-			'<path d="M44 26 L44 6 L29 18 Z" fill="#f59e0b"/><path d="M41 22 L41 11 L33 18 Z" fill="#fda4af"/>' +
-			'<circle cx="27" cy="38" r="20" fill="#f59e0b"/>' +
-			'<path d="M20 20 Q22 26 20 30M27 19 Q27 25 27 29M34 20 Q32 26 34 30" stroke="#d97706" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-			'<ellipse cx="26" cy="46" rx="10" ry="7" fill="#fde68a"/>' +
-			'<g class="eye-open"><circle cx="19" cy="37" r="4.6" fill="#0f172a"/><circle cx="35" cy="37" r="4.6" fill="#0f172a"/><circle cx="17.6" cy="35.6" r="1.4" fill="#fff"/><circle cx="33.6" cy="35.6" r="1.4" fill="#fff"/></g>' +
-			'<g class="eye-closed"><path d="M14 38 Q19 43 24 38M30 38 Q35 43 40 38" stroke="#0f172a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>' +
-			'<path d="M23 43 L29 43 L26 47 Z" fill="#f43f5e"/><path d="M26 47 Q26 51 22 51M26 47 Q26 51 30 51" stroke="#7c2d12" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-			'<path d="M2 42 L14 44M2 49 L14 47M52 42 L40 44M52 49 L40 47" stroke="#fff7ed" stroke-width="1.4" opacity=".8"/>', 'cat'),
-
-		butterfly: svg('0 0 52 44',
-			'<path d="M26 22 Q2 0 4 19 Q6 32 26 25 Z" fill="#22d3ee"/><path d="M26 25 Q8 27 12 39 Q23 42 26 29Z" fill="#2563eb"/>' +
-			'<path d="M26 22 Q50 0 48 19 Q46 32 26 25 Z" fill="#22d3ee"/><path d="M26 25 Q44 27 40 39 Q29 42 26 29Z" fill="#2563eb"/>' +
-			'<circle cx="12" cy="17" r="3" fill="#fff" opacity=".7"/><circle cx="40" cy="17" r="3" fill="#fff" opacity=".7"/>' +
-			'<ellipse cx="26" cy="25" rx="2.4" ry="11" fill="#0f172a"/><path d="M25 14 Q21 7 17 6M27 14 Q31 7 35 6" stroke="#0f172a" stroke-width="1.4" fill="none"/>', 'bfly')
+			'<path d="M55 16 Q62 2 69 16Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/><circle class="s-blink" cx="62" cy="40" r="2.4" fill="#f43f5e"/>', 'satellite')
 	};
 
 	// small particle icons (burst / rain). viewBox 0 0 24 24
@@ -108,13 +69,9 @@ window.SPR = (function () {
 		spark: function () { return '<path d="M12 0 Q13 11 24 12 Q13 13 12 24 Q11 13 0 12 Q11 11 12 0Z" fill="#bff4ff"/>'; },
 		heart: function () { return '<path d="M12 22 C2 14 1 7 6 4 C9 2 11 4 12 6 C13 4 15 2 18 4 C23 7 22 14 12 22Z" fill="#f43f5e"/>'; },
 		coin: function () { return '<circle cx="12" cy="12" r="10.5" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><circle cx="12" cy="12" r="7" fill="none" stroke="#b45309" stroke-width="1.2"/><path d="M12 7V17M9 9.5Q12 8 15 9.5M9 14.5Q12 16 15 14.5" stroke="#b45309" stroke-width="1.6" fill="none"/>'; },
-		cup: function () { return '<path d="M4 9H18V16Q18 21 11 21Q4 21 4 16Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><path d="M18 11H20Q23 11 22 15Q21 17 18 17" stroke="#94a3b8" stroke-width="1.8" fill="none"/><path d="M8 7Q6 4 8 2M12 7Q10 4 12 2" stroke="#bae6fd" stroke-width="1.5" fill="none" stroke-linecap="round"/><rect x="5.5" y="10.5" width="11" height="3" fill="#92400e"/>'; },
-		petal: function () { return '<path d="M12 1 Q23 8 12 23 Q1 8 12 1Z" fill="#ffc2de"/><path d="M12 6V18" stroke="#f9a8d4" stroke-width="1.2"/>'; },
 		conf: function () { return '<rect x="5" y="3" width="10" height="18" rx="2" fill="' + CONF[Math.floor(Math.random() * CONF.length)] + '" transform="rotate(25 12 12)"/>'; },
-		catface: function () { return '<path d="M2 12 L3 1 L10 6 Q12 5.6 14 6 L21 1 L22 12 Q22 22 12 22 Q2 22 2 12Z" fill="#f59e0b"/><circle cx="8.5" cy="12" r="1.8" fill="#0f172a"/><circle cx="15.5" cy="12" r="1.8" fill="#0f172a"/><path d="M11 15 L13 15 L12 16.4Z" fill="#f43f5e"/>'; },
 		ufo: function () { return '<path d="M7 11 A5 5 0 0 1 17 11Z" fill="#bff4ff"/><ellipse cx="12" cy="13" rx="11" ry="4" fill="#94a3b8"/><circle cx="6" cy="13.4" r="1" fill="#fde047"/><circle cx="12" cy="14.6" r="1" fill="#f43f5e"/><circle cx="18" cy="13.4" r="1" fill="#22d3ee"/>'; },
-		rocket: function () { return '<path d="M12 1 Q18 7 16 17 L8 17 Q6 7 12 1Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/><circle cx="12" cy="9" r="2.4" fill="#0ea5e9"/><path d="M8 13 L3 19 L8 18ZM16 13 L21 19 L16 18Z" fill="#ef4444"/><path d="M10 18 Q12 24 14 18Z" fill="#fb923c"/>'; },
-		butterfly: function () { return '<path d="M12 12Q1 2 2 10 3 16 12 13ZM12 12Q23 2 22 10 21 16 12 13ZM12 13Q4 15 6 20 11 21 12 15ZM12 13Q20 15 18 20 13 21 12 15Z" fill="#22d3ee"/><rect x="11" y="7" width="2" height="12" rx="1" fill="#0f172a"/>'; }
+		rocket: function () { return '<path d="M12 1 Q18 7 16 17 L8 17 Q6 7 12 1Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/><circle cx="12" cy="9" r="2.4" fill="#0ea5e9"/><path d="M8 13 L3 19 L8 18ZM16 13 L21 19 L16 18Z" fill="#ef4444"/><path d="M10 18 Q12 24 14 18Z" fill="#fb923c"/>'; }
 	};
 
 	return {

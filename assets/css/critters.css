@@ -2,27 +2,13 @@
 #critters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9000}
 .cr-emoji{position:absolute;line-height:1;user-select:none;-webkit-user-select:none;will-change:transform}
 
-/* cat */
-#cat{position:absolute;bottom:0;left:0;width:5rem;pointer-events:auto;cursor:pointer;will-change:transform}
-#cat .face{display:block;transition:transform .15s}
-#cat.walk .face{animation:cr-bob .28s infinite alternate ease-in-out}
-#cat.sit .face{transform:scaleY(.92)}
-#cat.jump .face{animation:cr-jump .5s ease-out}
-#cat .zzz{position:absolute;left:55%;top:-.2rem;font-size:.9rem;font-weight:700;opacity:0;color:#7dd3fc;pointer-events:none}
-#cat.sleep .zzz{animation:cr-zzz 2.2s infinite}
-#cat .say{position:absolute;bottom:115%;left:50%;transform:translateX(-50%) scale(.8);white-space:nowrap;padding:.3rem .7rem;font-size:.8rem;border-radius:.8rem;background:#fff;color:#0b1220;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
-#cat .say.on{opacity:1;transform:translateX(-50%) scale(1)}
-@keyframes cr-bob{to{transform:translateY(-4px) rotate(-3deg)}}
-@keyframes cr-jump{0%{transform:translateY(0)}40%{transform:translateY(-3.2rem) rotate(-12deg)}100%{transform:translateY(0)}}
-@keyframes cr-zzz{0%{opacity:0;transform:translate(0,0) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translate(.8rem,-1.6rem) scale(1.2)}}
-
-/* butterfly following the cursor */
-#bfly{width:2.4rem;opacity:0;transition:opacity .4s}
+/* mini UFO following the cursor */
+#bfly{width:2.8rem;opacity:0;transition:opacity .4s}
 #bfly.on{opacity:1}
-#bfly span{display:block;animation:cr-flap .18s infinite alternate}
-@keyframes cr-flap{to{transform:scaleX(.45)}}
+#bfly span{display:block;animation:cr-hover 1.2s infinite alternate ease-in-out}
+@keyframes cr-hover{to{transform:translateY(-3px) rotate(6deg)}}
 
-/* fly-by (ufo, rocket, bird…) */
+/* fly-by (ufo, rocket, alien…) */
 .cr-fly{pointer-events:auto;cursor:pointer;transition:filter .2s}
 .cr-fly:hover{filter:drop-shadow(0 0 8px #7dd3fc)}
 

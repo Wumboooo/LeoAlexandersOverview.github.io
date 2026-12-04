@@ -1,4 +1,4 @@
-// Always-on background cast of cartoon characters (sprites.js): UFOs, bird flocks, aliens,
+// Always-on background cast of cartoon characters (sprites.js): UFOs, rocket squadrons, aliens,
 // an astronaut, planets, shooting stars. Lives in a fixed layer behind the page content.
 (function () {
 	if (!window.SPR) return;
@@ -38,17 +38,16 @@
 	cross(SPR.s.ufo, 5.5, 62, 52, false);
 	cross(SPR.s.ufo, 4, 80, 78, true);
 
-	// bird flocks in loose V formations (same crossing time + staggered delay keeps the V)
+	// rocket squadrons in loose V formations (same crossing time + staggered delay keeps the V)
 	[[24, 58, true], [64, 74, false]].forEach(function (f) {
 		var base = rnd(0, f[1]);
 		[[0, 0], [1.6, -3], [1.6, 3], [3.2, -6], [3.2, 6]].forEach(function (o) {
-			var b = cross(SPR.s.bird, 3.2, f[1], f[0] + o[1], f[2]);
+			var b = cross(SPR.s.rocket, 3.4, f[1], f[0] + o[1], f[2], true);
 			b.style.animationDelay = (-base + o[0] * (f[2] ? 1 : -1)) + 's';
 			b.firstChild.style.animationDuration = '1.6s';
 		});
 	});
-	cross(SPR.s.eagle, 6, 90, 38, false);
-	cross(SPR.s.teal, 4.4, 70, 8, true);
+	cross(SPR.s.ufo, 4.4, 70, 8, false);
 
 	// satellite + rocket
 	cross(SPR.s.satellite, 5, 100, 88, false);
